@@ -12,6 +12,7 @@
     "postinstall": "electron-builder install-app-deps",
     "mcp:server": "tsx mcp-server/index.ts",
     "setup:ollama": "powershell -ExecutionPolicy Bypass -File scripts/setup-ollama.ps1",
+    "setup:gpu": "powershell -ExecutionPolicy Bypass -File scripts/setup-gpu.ps1",
     "fix:electron": "powershell -ExecutionPolicy Bypass -File scripts/fix-electron.ps1",
     "typecheck": "tsc --noEmit"
   },

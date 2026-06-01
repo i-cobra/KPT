@@ -74,7 +74,8 @@ Set `KPT_DB_PATH` to point at your database file.
 |---------|-------------|
 | `npm run dev` | Start Electron app in development |
 | `npm run build` | Build for production |
-| `npm run setup:ollama` | Install Ollama + pull `gemma4:e4b` |
+| `npm run setup:ollama` | Install Ollama + pull models |
+| `npm run setup:gpu` | GPU driver check + Ollama GPU guide |
 | `npm run mcp:server` | Run MCP server on stdio |
 
 ## Project structure
@@ -87,6 +88,36 @@ KPT/
 ├── mcp-server/        # MCP stdio server
 └── scripts/           # Ollama setup (Windows)
 ```
+
+## GPU acceleration (NVIDIA)
+
+Ollama uses your GPU automatically when drivers work. Check with:
+
+```powershell
+nvidia-smi
+ollama ps
+```
+
+`ollama ps` should **not** show `100% CPU` only — you want GPU or mixed CPU/GPU.
+
+### Setup on this PC
+
+You have an **NVIDIA GeForce GTX 1050 Ti (4 GB VRAM)**.
+
+1. **Reboot Windows** if `nvidia-smi` says *"GPU is lost"* (common after driver issues).
+2. Update drivers:
+   ```powershell
+   npm run setup:gpu
+   ```
+   Or download from [nvidia.com/drivers](https://www.nvidia.com/en-us/drivers/) → GeForce GTX 1050 Ti → Windows 11.
+3. Quit Ollama from the system tray, then start it again.
+4. Use the smaller model (fits partial GPU offload):
+   ```powershell
+   ollama pull gemma4:e2b
+   ```
+5. Verify: `ollama ps` while a chat is running.
+
+**Note:** `gemma4:e4b` (~10 GB) is larger than 4 GB VRAM, so much of it stays on CPU even with a good GPU. `gemma4:e2b` is the better choice for speed on this card.
 
 ## Troubleshooting
 

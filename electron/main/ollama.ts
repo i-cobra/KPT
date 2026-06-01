@@ -21,6 +21,7 @@ const FAST_CHAT_OPTIONS = {
   num_predict: 768,
   num_batch: 512,
   num_thread: CPU_THREADS,
+  num_gpu: -1,
   temperature: 0.6,
   top_p: 0.85,
   top_k: 40,
